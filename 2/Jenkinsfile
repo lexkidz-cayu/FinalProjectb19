@@ -14,6 +14,7 @@ pipeline {
                 withCredentials([sshUserPrivateKey(credentialsId: env.SSH_CRED_ID, keyFileVariable: 'SSH_KEY')]) {
                     bat '''
                         powershell -Command "(Get-Content '%SSH_KEY%' -Raw) -replace '`r`n', '`n' | Set-Content '%SSH_KEY%' -NoNewline"
+                        powershell -Command "(Get-Content '2/system_maintenance.sh' -Raw) -replace '`r`n', '`n' | Set-Content '2/system_maintenance.sh' -NoNewline"
                         icacls "%SSH_KEY%" /inheritance:r
                         icacls "%SSH_KEY%" /grant:r "%USERNAME%:F"
                         scp -i "%SSH_KEY%" -P %VM_PORT% -o StrictHostKeyChecking=no 2/system_maintenance.sh %VM_USER%@%VM_HOST%:/tmp/system_maintenance.sh
@@ -24,4 +25,3 @@ pipeline {
         }
     }
 }
-
