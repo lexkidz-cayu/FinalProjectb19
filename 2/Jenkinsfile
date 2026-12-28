@@ -2,8 +2,9 @@ pipeline {
     agent any
 
     environment {
-        VM_USER = 'ubuntu'             // vm user
-        VM_HOST = 'YOUR_VM_PUBLIC_IP'  // Host IP
+        VM_USER = 'a360admin'             // vm user
+        VM_HOST = '127.0.0.1'  // Host IP
+        VM_PORT     = '2222'
         SSH_CRED_ID = 'vm-ssh-key'
     }
 
